@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Language Learning App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- ЕКРАН РЕЄСТРАЦІЇ -->
+    <section id="screen-register" class="screen active">
+      <h2 data-i18n="registerTitle">Реєстрація / Registration / Rejestracja</h2>
+      
+      <div class="form-group">
+        <label data-i18n="nameLabel">Ім'я / Name / Imię</label>
+        <input type="text" id="reg-username" autocomplete="off">
+      </div>
+
+      <div class="form-group">
+        <label data-i18n="passLabel">Пароль / Password / Hasło</label>
+        <input type="password" id="reg-password">
+      </div>
+
+      <div class="form-group">
+        <label data-i18n="confirmPassLabel">Підтвердити пароль / Confirm password / Potwierdź hasło</label>
+        <input type="password" id="reg-confirm-password">
+      </div>
+
+      <div id="reg-error" class="error-msg"></div>
+
+      <button id="btn-register" class="btn-green" data-i18n="btnAccept">Прийняти / Accept / Zaakceptuj</button>
+    </section>
+
+    <!-- ЕКРАН ЛОГІНУ -->
+    <section id="screen-login" class="screen">
+      <h2 data-i18n="loginTitle">Логін / Login / Logowanie</h2>
+
+      <div class="form-group">
+        <label data-i18n="nameLabel">Ім'я / Name / Imię</label>
+        <input type="text" id="login-username" autocomplete="off">
+      </div>
+
+      <div class="form-group">
+        <label data-i18n="passLabel">Пароль / Password / Hasło</label>
+        <input type="password" id="login-password">
+      </div>
+
+      <div id="login-error" class="error-msg"></div>
+
+      <button id="btn-login" class="btn-green" data-i18n="btnLogin">Увійти / Log in / Zaloguj się</button>
+      <button id="btn-login-logout" class="btn-red" data-i18n="btnLogout">Вийти з акаунта / Log out / Wyloguj się</button>
+    </section>
+
+    <!-- ЕКРАН ВИБОРУ МОВИ -->
+    <section id="screen-language" class="screen">
+      <div class="form-group">
+        <label data-i18n="selectAppLang">Виберіть мову додатку / App language / Język aplikacji</label>
+        <div class="btn-group">
+          <button type="button" class="btn-option active" data-type="appLang" data-value="uk">Українська</button>
+          <button type="button" class="btn-option" data-type="appLang" data-value="en">English</button>
+          <button type="button" class="btn-option" data-type="appLang" data-value="pl">Polski</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label data-i18n="selectLearnLang">Яку мову ви хочете вивчати? / Which language to learn?</label>
+        <div class="btn-group">
+          <button type="button" class="btn-option active" data-type="learnLang" data-value="en">English</button>
+          <button type="button" class="btn-option" data-type="learnLang" data-value="uk">Українська</button>
+          <button type="button" class="btn-option" data-type="learnLang" data-value="pl">Polski</button>
+        </div>
+      </div>
+
+      <button id="btn-lang-next" class="btn-green" data-i18n="btnNext">Далі / Next / Dalej</button>
+    </section>
+
+    <!-- ЕКРАН ВИБОРУ РЕЖИМУ -->
+    <section id="screen-modes" class="screen light-theme">
+      <header class="top-bar">
+        <button id="btn-profile-avatar" class="avatar-btn" title="Профіль">
+          <svg viewBox="0 0 24 24" width="36" height="36">
+            <circle cx="12" cy="12" r="12" fill="#b0bec5"/>
+            <circle cx="12" cy="9" r="4" fill="#ffffff"/>
+            <path d="M12 14c-4 0-7 2-7 4v1h14v-1c0-2-3-4-7-4z" fill="#ffffff"/>
+          </svg>
+        </button>
+        <div class="streak-badge" title="Серія правильних відповідей">
+          🔥 <span id="streak-counter-modes">0</span>
+        </div>
+      </header>
+
+      <div class="modes-container">
+        <button class="btn-mode-select" data-mode="classic" data-i18n="modeClassic">Написати відповідь</button>
+        <button class="btn-mode-select" data-mode="multiple" data-i18n="modeMultiple">Вибрати відповідь</button>
+        <button class="btn-mode-select" data-mode="mixed" data-i18n="modeMixed">Змішаний режим</button>
+      </div>
+    </section>
+
+    <!-- ЕКРАН ВИВЧЕННЯ (РЕЖИМИ 1 ТА 3: ВВЕДЕННЯ ТЕКСТУ) -->
+    <section id="screen-learn" class="screen light-theme">
+      <header class="top-bar">
+        <button class="burger-btn btn-to-modes">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="streak-badge" title="Серія правильних відповідей">
+          🔥 <span id="streak-counter-learn">0</span>
+        </div>
+      </header>
+
+      <div class="learn-content-center">
+        <div class="word-card">
+          <span id="target-word">...</span>
+        </div>
+
+        <p class="prompt-text" data-i18n="inputPrompt">Напишіть переклад тут:</p>
+        
+        <input type="text" id="user-translation-input" autocomplete="off">
+        <div id="learn-feedback" class="feedback-msg"></div>
+      </div>
+
+      <button id="btn-check-word" class="btn-green" data-i18n="btnNextWord">Далі</button>
+    </section>
+
+    <!-- ЕКРАН ВІКТОРИНИ (РЕЖИМ 2: 4 ВАРІАНТИ) -->
+    <section id="screen-quiz" class="screen light-theme">
+      <header class="top-bar">
+        <button class="burger-btn btn-to-modes">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="streak-badge" title="Серія правильних відповідей">
+          🔥 <span id="streak-counter-quiz">0</span>
+        </div>
+      </header>
+
+      <div class="learn-content-center">
+        <div class="word-card">
+          <span id="quiz-target-word">...</span>
+        </div>
+
+        <div class="quiz-options-grid" id="quiz-options-container">
+          <!-- 4 кнопки генеруються JS -->
+        </div>
+
+        <div id="quiz-feedback" class="feedback-msg"></div>
+      </div>
+
+      <button id="btn-quiz-next" class="btn-green" data-i18n="btnNextWord">Далі</button>
+    </section>
+
+    <!-- ЕКРАН ПРОФІЛЮ -->
+    <section id="screen-profile" class="screen light-theme">
+      <header class="top-bar">
+        <button id="btn-back-from-profile" class="burger-btn btn-to-modes">
+          <span></span><span></span><span></span>
+        </button>
+      </header>
+
+      <h2 data-i18n="profileTitle">Профіль</h2>
+
+      <div class="profile-info">
+        <p><strong data-i18n="usernameLabel">Ім'я:</strong> <span id="profile-username-val"></span></p>
+        <p><strong data-i18n="totalTasks">Усього виконано завдань:</strong> <span id="stat-total">0</span></p>
+        <p><strong data-i18n="correctTasks">Правильно:</strong> <span id="stat-correct">0</span></p>
+        <p><strong data-i18n="incorrectTasks">Неправильно:</strong> <span id="stat-incorrect">0</span></p>
+        <p><strong data-i18n="bestStreak">Краща серія:</strong> <span id="stat-best-streak">0</span> 🔥</p>
+      </div>
+
+      <div class="profile-settings">
+        <div class="setting-item">
+          <label data-i18n="appLangLabel">Мова додатка:</label>
+          <select id="profile-app-lang">
+            <option value="uk">Українська</option>
+            <option value="en">English</option>
+            <option value="pl">Polski</option>
+          </select>
+        </div>
+        <div class="setting-item">
+          <label data-i18n="learnLangLabel">Вивчати мову:</label>
+          <select id="profile-learn-lang">
+            <option value="en">English</option>
+            <option value="uk">Українська</option>
+            <option value="pl">Polski</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="btn-logout" class="btn-red" data-i18n="btnLogout">Вийти з акаунта</button>
+    </section>
+
+  </div>
+
+  <div id="modal-confirm" class="modal-overlay hidden">
+    <div class="modal-content">
+      <p data-i18n="logoutConfirm">Ви впевнені?</p>
+      <div class="modal-buttons">
+        <button id="modal-yes" class="btn-green" data-i18n="yes">Так</button>
+        <button id="modal-no" class="btn-red" data-i18n="no">Ні</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="dictionary.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
